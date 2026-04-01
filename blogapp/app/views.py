@@ -2,8 +2,10 @@ from django.shortcuts import render
 from .models import Posts
 from django.views.generic import(
     ListView,
-    
+    DetailView,
+    CreateView  
 )
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.models import User
 # posts= [
@@ -44,5 +46,16 @@ class UserPostListView(ListView):
     def get_queryset(self):
         user=get_object_or_404(User,username=self.kwargs.get('username'))
         return Posts.objects.filter(author=user).order_by('-date_posted')
+
+class PostDetailView(DetailView):
+    model=Posts
 def about(request):
     return render(request,'app/about.html',{'title':'About'})
+
+class PostCreateView(LoginRequiredMixin,CreateView):
+    model=Posts
+    fields=['title', 'content']
+    
+    def form_valid(self,form):
+        form.instance.author=self.request.user
+        return super().form_valid(form)

@@ -9,11 +9,11 @@
     </div>
     <div class="media-body col-md-10">
       <div class="article-metadata">
-        <a class="mr-2 text-decoration-none" href="">{{ post.author }}</a>
+        <a class="mr-2 text-decoration-none" href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
         <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
       </div>
       <h2>
-        <a class="article-title text-decoration-none" href=""
+        <a class="article-title text-decoration-none" href="{% url 'post-detail' post.id %}"
           >{{ post.title }}</a
         >
       </h2>
