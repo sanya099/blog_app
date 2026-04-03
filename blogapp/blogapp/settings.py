@@ -20,13 +20,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%2elvwd!n8w2h+mw(f1r6mwe-t40=y3ixux)=r_5n3#oqd3r7e'
+# # SECURITY WARNING: keep the secret key used in production secret!
+# SECRET_KEY = 'django-insecure-%2elvwd!n8w2h+mw(f1r6mwe-t40=y3ixux)=r_5n3#oqd3r7e'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# # SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = []
+
+
+SECRET_KEY=os.environ.get('SECRET_KEY')
+DEBUG=os.environ.get("DEBUG","FALSE").lower()=="true"
+ALLOWED_HOSTS=os.environ.get("ALLOWED_HOSTS","").split(" ")
 
 
 # Application definition
@@ -46,6 +51,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -130,3 +136,9 @@ LOGIN_REDIRECT_URL='blog-home'
 
 LOGIN_URL='login'
 
+EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST='smtp.gmail.com'
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER='bajajsanya089@gmail.com'
+EMAIL_HOST_PASSWORD='zvim lhkz udki emnz'
